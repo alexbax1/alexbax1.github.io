@@ -9,7 +9,10 @@ A single-page personal portfolio/resume site for Alex Baxendale, published via G
 ## Repository structure
 
 - `index.html` — the entire site: markup, `<style>` CSS, and vanilla `<script>` JS all inline in one file. No external JS/CSS files, no assets directory.
+- `404.html` — standalone branded 404 page served by GitHub Pages for unmatched paths. Not linked from nav; kept intentionally lightweight (own minimal inline styles, no shared assets with `index.html`).
 - `CNAME` — GitHub Pages custom domain config (`www.baxendale.me`). Only touch this if changing the custom domain.
+- `robots.txt` / `sitemap.xml` — basic SEO plumbing for the single public URL. Update `sitemap.xml`'s `<loc>` only if the domain changes.
+- `README.md` — brief project overview and local preview/deploy instructions for humans.
 
 There is no `src/`, no build output directory, and no dependency manifest (no `package.json`).
 
@@ -29,5 +32,7 @@ Everything lives in `index.html` as a single document:
 - **Content structure**: hero → about (with skill bars and domain grid) → experience (timeline of `.tl-item` entries, newest first) → certifications (grid of `.cert` cards) → contact → footer.
 - **Inline `<script>` at the bottom** handles three independent behaviors via `IntersectionObserver`: timeline item reveal-on-scroll (`.tl-item.visible`), skill bar fill animation (`.skill-fill`, driven by the `--w` CSS variable set inline per bar), and nav link active-state highlighting on scroll.
 - Responsive breakpoints are handled with plain media queries (`900px`, `500px`) at the end of the `<style>` block — no CSS framework.
+- A `prefers-reduced-motion` media query near the end of the `<style>` block collapses all animations/transitions to near-instant for users who request it — keep this in sync if new animated elements are added.
+- `<head>` carries `<meta name="description">`, Open Graph, and Twitter Card tags plus an inline SVG data-URI favicon (no separate image asset) — update the description tags if the tagline/role changes so they stay consistent with the hero copy.
 
 When editing content (e.g. adding a new job to the experience timeline or a new certification), follow the existing markup pattern for that section (`.tl-item` / `.cert`) rather than introducing new structures, and keep the resume data (roles, dates, certifications) accurate and internally consistent since this is a live CV.

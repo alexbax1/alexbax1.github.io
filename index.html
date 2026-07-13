@@ -4,9 +4,18 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Alex Baxendale — Principal Architect</title>
+  <meta name="description" content="Alex Baxendale — Principal Solutions Architect specialising in cloud architecture, platform engineering and large-scale technical transformation across Finance, Retail, Aviation and Gaming." />
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="Alex Baxendale — Principal Architect" />
+  <meta property="og:description" content="Principal Solutions Architect specialising in cloud architecture, platform engineering and large-scale technical transformation across Finance, Retail, Aviation and Gaming." />
+  <meta property="og:url" content="https://www.baxendale.me/" />
+  <meta name="twitter:card" content="summary" />
+  <meta name="twitter:title" content="Alex Baxendale — Principal Architect" />
+  <meta name="twitter:description" content="Principal Solutions Architect specialising in cloud architecture, platform engineering and large-scale technical transformation across Finance, Retail, Aviation and Gaming." />
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%23060d1a'/%3E%3Ctext x='32' y='43' font-family='monospace' font-weight='600' font-size='26' fill='%234dd9ff' text-anchor='middle'%3EAB%3C/text%3E%3C/svg%3E" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:ital,wght@0,300;0,400;0,500;1,300&family=Outfit:wght@300;400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@300&family=Outfit:wght@300;400;500;600;700;800&display=swap" rel="stylesheet" />
   <style>
     *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
 
@@ -23,12 +32,30 @@
       --border:    rgba(77, 217, 255, 0.12);
       --border-md: rgba(77, 217, 255, 0.22);
       --text:      #e8f4ff;
-      --muted:     rgba(180, 210, 240, 0.55);
+      --muted:     rgba(180, 210, 240, 0.6);
       --mono:      'IBM Plex Mono', monospace;
       --sans:      'Outfit', sans-serif;
     }
 
     html { scroll-behavior: smooth; }
+
+    .skip-link {
+      position: absolute;
+      top: -100%;
+      left: 1rem;
+      z-index: 300;
+      padding: 0.7rem 1.2rem;
+      background: var(--navy-mid);
+      color: var(--cyan);
+      font-family: var(--mono);
+      font-size: 0.75rem;
+      letter-spacing: 0.05em;
+      border: 1px solid var(--cyan);
+      text-decoration: none;
+      transition: top 0.2s;
+    }
+
+    .skip-link:focus { top: 1rem; }
 
     body {
       background: var(--navy);
@@ -818,9 +845,21 @@
       .domain-grid { grid-template-columns: 1fr; }
       .card-stats { grid-template-columns: 1fr 1fr; }
     }
+
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+      }
+      .tl-item { transform: none; }
+    }
   </style>
 </head>
 <body>
+
+  <a href="#about" class="skip-link">Skip to content</a>
 
   <!-- BACKGROUND -->
   <div class="bg-wrap">
