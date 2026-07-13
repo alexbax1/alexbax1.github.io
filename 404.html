@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>404 — Page Not Found | Alex Baxendale</title>
+  <meta name="robots" content="noindex" />
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@300&family=Outfit:wght@300;700;800&display=swap" rel="stylesheet" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 1.5rem;
+      background: #060d1a;
+      color: #e8f4ff;
+      font-family: 'Outfit', sans-serif;
+      font-weight: 300;
+      text-align: center;
+      padding: 2rem;
+    }
+
+    .code {
+      font-family: 'IBM Plex Mono', monospace;
+      font-size: 0.8rem;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: #4dd9ff;
+      opacity: 0.8;
+    }
+
+    .code::before { content: '// '; }
+
+    h1 {
+      font-weight: 800;
+      font-size: clamp(2.5rem, 6vw, 5rem);
+      letter-spacing: -0.03em;
+    }
+
+    p { color: rgba(180, 210, 240, 0.65); max-width: 32ch; line-height: 1.7; }
+
+    a {
+      font-family: 'IBM Plex Mono', monospace;
+      font-size: 0.7rem;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: #4dd9ff;
+      text-decoration: none;
+      padding: 0.8rem 1.8rem;
+      border: 1px solid #4dd9ff;
+      background: rgba(77,217,255,0.1);
+      transition: all 0.25s;
+    }
+
+    a:hover { background: rgba(77,217,255,0.2); box-shadow: 0 0 20px rgba(77,217,255,0.25); }
+  </style>
+</head>
+<body>
+  <p class="code">404 · Not Found</p>
+  <h1>Wrong turn.</h1>
+  <p>That page doesn't exist. It may have moved, or never was.</p>
+  <a href="/">Back to baxendale.me</a>
+</body>
+</html>
