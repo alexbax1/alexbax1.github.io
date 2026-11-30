@@ -4,12 +4,14 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 ## What this repo is
 
-A personal site for Alex Baxendale, published via GitHub Pages at the custom domain `www.baxendale.me` (see `CNAME`). The root (`index.html`) is a single-page portfolio/resume; `/game` is a separate, unrelated single-page app (a party word game). There is no build system, package manager, framework, or test suite — every page is one self-contained HTML file.
+A personal site for Alex Baxendale, published via GitHub Pages at the custom domain `www.baxendale.me` (see `CNAME`). The root (`index.html`) is a single-page portfolio/resume; `/games` is a separate, unrelated section hosting small single-page games. There is no build system, package manager, framework, or test suite — every page is one self-contained HTML file.
 
 ## Repository structure
 
 - `index.html` — the resume site: markup, `<style>` CSS, and vanilla `<script>` JS all inline in one file. No external JS/CSS files, no assets directory.
-- `game/index.html` — "Imposter", a standalone party word-game SPA served at `/game`. Entirely unrelated to the resume site: its own palette (cobalt/yellow/red, `Fredoka`/`Nunito` fonts), its own inline JS (a small hand-rolled render/state-machine with `localStorage` persistence under the `imposter.v1` key), no shared CSS or markup with `index.html`. Originally authored as a claude.ai Artifact; treat it as a vendored single-file app — edit it in place, don't try to merge its styles/conventions into the resume site's.
+- `games/index.html` — lightweight landing page at `/games` listing the games below as cards. Add a new `<a class="card">` entry here whenever a game is added; keep it index-page-only (no game logic).
+- `games/imposter/index.html` — "Imposter", a standalone party word-game SPA served at `/games/imposter`. Entirely unrelated to the resume site: its own palette (cobalt/yellow/red, `Fredoka`/`Nunito` fonts), its own inline JS (a small hand-rolled render/state-machine with `localStorage` persistence under the `imposter.v1` key), no shared CSS or markup with `index.html` or `games/index.html`. Originally authored as a claude.ai Artifact; treat it as a vendored single-file app — edit it in place, don't try to merge its styles/conventions into the resume site's.
+- Each new game under `/games` should get its own subdirectory (`games/<name>/index.html`) following the `imposter` pattern, plus a card added to `games/index.html` and an entry in `sitemap.xml`.
 - `404.html` — standalone branded 404 page served by GitHub Pages for unmatched paths. Not linked from nav; kept intentionally lightweight (own minimal inline styles, no shared assets with `index.html`).
 - `CNAME` — GitHub Pages custom domain config (`www.baxendale.me`). Only touch this if changing the custom domain.
 - `robots.txt` / `sitemap.xml` — basic SEO plumbing for the public URLs. Update `sitemap.xml`'s `<loc>` entries only if the domain changes; add a new `<url>` entry if more top-level pages are added.
@@ -26,7 +28,7 @@ There is no build, lint, or test tooling — edit `index.html` directly.
 
 ## Architecture notes
 
-These notes describe the resume site (`index.html`); `game/index.html` is independent and documented above. Everything in the resume site lives in `index.html` as a single document:
+These notes describe the resume site (`index.html`); the `games/` section is independent and documented above. Everything in the resume site lives in `index.html` as a single document:
 
 - **CSS custom properties** (`:root` in the `<style>` block) define the color palette (navy/cyan dark theme), fonts (`IBM Plex Mono` for labels/mono text, `Outfit` for headings/body), loaded via Google Fonts `<link>` tags.
 - **Sections are identified by id** (`#about`, `#experience`, `#certifications`, `#contact`) and correspond 1:1 to the nav links — if adding/renaming a section, update both the `<nav>` links and the section `id`.

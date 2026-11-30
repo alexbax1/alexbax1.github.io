@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Games</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@600;700&family=Nunito:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#1f3fd1,#0f1d6b);--panel:light-dark(#ffffff,#18224f);--ink:light-dark(#121735,#eef1ff);--muted:light-dark(#5a6285,#aab3dd);--sun:#ffd23f}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{height:100%}
+body{background:var(--bg);color:#fff;font:16px/1.5 Nunito,system-ui,sans-serif;display:flex;flex-direction:column;align-items:center;padding:48px 20px}
+h1{font-family:Fredoka,sans-serif;font-size:40px;font-weight:700;letter-spacing:-.01em}
+.list{width:100%;max-width:420px;margin-top:32px;display:flex;flex-direction:column;gap:14px}
+a.card{display:flex;align-items:center;justify-content:space-between;gap:12px;background:var(--panel);color:var(--ink);text-decoration:none;border-radius:18px;padding:20px 22px;font-family:Fredoka,sans-serif;font-weight:600;font-size:20px;box-shadow:0 6px 0 rgba(0,0,0,.15);transition:transform .15s}
+a.card:hover{transform:translateY(-2px)}
+a.card span.sub{display:block;font-family:Nunito,sans-serif;font-weight:400;font-size:14px;color:var(--muted);margin-top:2px}
+a.card .arr{font-size:22px;color:var(--bg)}
+</style>
+</head>
+<body>
+<h1>Games</h1>
+<div class="list">
+  <a class="card" href="imposter/">Imposter<span class="sub">Party word game — find the Imposter</span><span class="arr">→</span></a>
+</div>
+</body>
+</html>
