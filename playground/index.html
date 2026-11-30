@@ -1,0 +1,215 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Playground — Alex Baxendale</title>
+  <meta name="description" content="Personal projects and experiments by Alex Baxendale." />
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%23060d1a'/%3E%3Ctext x='32' y='43' font-family='monospace' font-weight='600' font-size='26' fill='%234dd9ff' text-anchor='middle'%3EAB%3C/text%3E%3C/svg%3E" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@300&family=Outfit:wght@300;400;500;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --navy:      #060d1a;
+      --panel:     rgba(10, 22, 44, 0.6);
+      --panel-lt:  rgba(15, 32, 64, 0.45);
+      --cyan:      #4dd9ff;
+      --cyan-dim:  #1a8aaa;
+      --cyan-glow: rgba(77, 217, 255, 0.15);
+      --teal:      #00e5c3;
+      --border:    rgba(77, 217, 255, 0.12);
+      --border-md: rgba(77, 217, 255, 0.22);
+      --text:      #e8f4ff;
+      --muted:     rgba(180, 210, 240, 0.6);
+      --mono:      'IBM Plex Mono', monospace;
+      --sans:      'Outfit', sans-serif;
+    }
+
+    body {
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      background: var(--navy);
+      color: var(--text);
+      font-family: var(--sans);
+      font-size: 14px;
+      line-height: 1.7;
+      font-weight: 300;
+      overflow-x: hidden;
+    }
+
+    .bg-wrap { position: fixed; inset: 0; z-index: 0; overflow: hidden; pointer-events: none; }
+    .bg-grid {
+      position: absolute; inset: 0;
+      background-image:
+        linear-gradient(rgba(77,217,255,0.04) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(77,217,255,0.04) 1px, transparent 1px);
+      background-size: 48px 48px;
+    }
+    .bg-orb { position: absolute; border-radius: 50%; filter: blur(80px); opacity: 0.18; }
+    .orb1 { width: 600px; height: 600px; background: #0066ff; top: -200px; left: -200px; animation: orbFloat 18s ease-in-out infinite alternate; }
+    .orb2 { width: 500px; height: 500px; background: #00c8ff; bottom: -150px; right: -150px; animation: orbFloat 22s ease-in-out infinite alternate-reverse; }
+    @keyframes orbFloat {
+      from { transform: translate(0, 0) scale(1); }
+      to   { transform: translate(40px, 30px) scale(1.08); }
+    }
+
+    nav {
+      position: fixed; top: 0; left: 0; right: 0; z-index: 200;
+      display: flex; justify-content: space-between; align-items: center;
+      padding: 1rem 3rem;
+      background: rgba(6,13,26,0.8);
+      backdrop-filter: blur(16px);
+      border-bottom: 1px solid var(--border);
+    }
+    .nav-logo { font-family: var(--mono); font-size: 0.85rem; color: var(--cyan); letter-spacing: 0.05em; text-decoration: none; }
+    .nav-logo span { color: var(--muted); }
+    .nav-links { display: flex; gap: 2.5rem; list-style: none; }
+    .nav-links a {
+      font-family: var(--mono); font-size: 0.7rem; letter-spacing: 0.12em;
+      color: var(--muted); text-decoration: none; text-transform: uppercase; transition: color 0.2s;
+    }
+    .nav-links a:hover, .nav-links a[aria-current="page"] { color: var(--cyan); }
+
+    main { position: relative; z-index: 1; flex: 1; padding: 9rem 3rem 5rem; }
+
+    .s-label {
+      font-family: var(--mono); font-size: 0.65rem; letter-spacing: 0.25em;
+      text-transform: uppercase; color: var(--cyan); margin-bottom: 0.6rem; opacity: 0.7;
+    }
+    .s-label::before { content: '// '; }
+    .s-title {
+      font-weight: 700; font-size: clamp(2rem, 3.5vw, 3.2rem);
+      line-height: 1.1; letter-spacing: -0.02em; margin-bottom: 1rem;
+    }
+    .s-title em { font-style: normal; color: var(--cyan); }
+    .intro { color: var(--muted); font-size: 0.95rem; max-width: 520px; margin-bottom: 3rem; }
+
+    .projects {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 1px;
+      max-width: 960px;
+      background: var(--border);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      overflow: hidden;
+      list-style: none;
+    }
+    .project {
+      display: flex; flex-direction: column; gap: 0.6rem;
+      height: 100%;
+      padding: 2rem;
+      background: var(--panel);
+      backdrop-filter: blur(16px);
+      color: inherit;
+      text-decoration: none;
+      position: relative;
+      transition: background 0.2s;
+    }
+    a.project:hover { background: var(--panel-lt); }
+    a.project::after {
+      content: ''; position: absolute; bottom: 0; left: 0; right: 0; height: 1px;
+      background: linear-gradient(90deg, transparent, var(--cyan-dim), transparent);
+      opacity: 0; transition: opacity 0.2s;
+    }
+    a.project:hover::after { opacity: 1; }
+    a.project:focus-visible { outline: 2px solid var(--cyan); outline-offset: -2px; }
+
+    .status {
+      align-self: flex-start;
+      font-family: var(--mono); font-size: 0.65rem; letter-spacing: 0.15em; text-transform: uppercase;
+      padding: 0.2rem 0.7rem; border: 1px solid; border-radius: 2px;
+    }
+    .status.live { color: var(--teal); border-color: rgba(0,229,195,0.4); }
+    .status.soon { color: var(--muted); border-color: var(--border-md); }
+
+    .project h2 { font-weight: 700; font-size: 1.4rem; letter-spacing: -0.01em; line-height: 1.2; }
+    .project p { color: var(--muted); font-size: 0.875rem; line-height: 1.8; flex: 1; }
+    .project .go {
+      font-family: var(--mono); font-size: 0.7rem; letter-spacing: 0.1em;
+      text-transform: uppercase; color: var(--cyan);
+    }
+    .project .go span { display: inline-block; transition: transform 0.2s; }
+    a.project:hover .go span { transform: translateX(4px); }
+    .project.soon h2 { color: var(--muted); }
+
+    footer {
+      position: relative; z-index: 1;
+      padding: 1.5rem 3rem;
+      border-top: 1px solid var(--border);
+      display: flex; justify-content: space-between; align-items: center;
+    }
+    footer p { font-family: var(--mono); font-size: 0.65rem; color: var(--muted); letter-spacing: 0.08em; }
+    footer p span { color: var(--cyan); }
+
+    @media (max-width: 900px) {
+      nav { padding: 1rem 1.5rem; }
+      .nav-links { display: none; }
+      main { padding: 7rem 1.5rem 3rem; }
+      .projects { grid-template-columns: 1fr; }
+      footer { flex-direction: column; gap: 0.5rem; text-align: center; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="bg-wrap" aria-hidden="true">
+    <div class="bg-grid"></div>
+    <div class="bg-orb orb1"></div>
+    <div class="bg-orb orb2"></div>
+  </div>
+
+  <nav>
+    <a class="nav-logo" href="/">alex<span>@</span>baxendale.me</a>
+    <ul class="nav-links">
+      <li><a href="/#about">About</a></li>
+      <li><a href="/#experience">Experience</a></li>
+      <li><a href="/#certifications">Certifications</a></li>
+      <li><a href="/#contact">Contact</a></li>
+      <li><a href="/playground/" aria-current="page">Playground</a></li>
+    </ul>
+  </nav>
+
+  <main>
+    <p class="s-label">Playground</p>
+    <h1 class="s-title">Side projects &amp; <em>experiments</em></h1>
+    <p class="intro">Personal projects built outside the day job.</p>
+
+    <ul class="projects">
+      <li>
+        <a class="project" href="/games/">
+          <span class="status live">Live</span>
+          <h2>Games</h2>
+          <p>Small browser games. First up: Imposter, a pass-the-phone party word game.</p>
+          <span class="go">Play <span aria-hidden="true">→</span></span>
+        </a>
+      </li>
+      <li>
+        <div class="project soon">
+          <span class="status soon">Coming soon</span>
+          <h2>Gig Finder App</h2>
+          <p>In development.</p>
+        </div>
+      </li>
+    </ul>
+  </main>
+
+  <footer>
+    <p>© 2026 <span>Alex Baxendale</span></p>
+    <p>baxendale<span>.me</span></p>
+  </footer>
+
+</body>
+</html>

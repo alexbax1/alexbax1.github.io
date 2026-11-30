@@ -830,7 +830,7 @@
     /* ── RESPONSIVE ── */
     @media (max-width: 900px) {
       nav { padding: 1rem 1.5rem; }
-      .nav-links, .nav-status { display: none; }
+      .nav-status, .nav-links li:not(.nav-pg) { display: none; }
       .hero { padding: 7rem 1.5rem 3rem; }
       .hero-inner { grid-template-columns: 1fr; }
       section { padding: 4rem 1.5rem; }
@@ -878,6 +878,7 @@
       <li><a href="#experience">Experience</a></li>
       <li><a href="#certifications">Certifications</a></li>
       <li><a href="#contact">Contact</a></li>
+      <li class="nav-pg"><a href="/playground/">Playground</a></li>
     </ul>
     <div class="nav-status">
       <div class="nav-dot"></div>
