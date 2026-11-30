@@ -1,8 +1,8 @@
 # baxendale.me
 
-Personal portfolio/resume site for Alex Baxendale, published via GitHub Pages at [www.baxendale.me](https://www.baxendale.me).
+Personal site for Alex Baxendale, published via GitHub Pages at [www.baxendale.me](https://www.baxendale.me): a profile page at `/`, personal projects at `/playground/`, and small browser games at `/games/`.
 
-The entire site is a single self-contained `index.html` — no build system, package manager, or framework. See [`CLAUDE.md`](./CLAUDE.md) for structure and conventions when editing.
+Every page is a single self-contained HTML file — no build system, package manager, or framework. See [`CLAUDE.md`](./CLAUDE.md) for structure and conventions when editing.
 
 ## Local preview
 

@@ -1,1312 +1,354 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en-GB">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Alex Baxendale — Principal Architect</title>
-  <meta name="description" content="Alex Baxendale — Principal Solutions Architect specialising in cloud architecture, platform engineering and large-scale technical transformation across Finance, Retail, Aviation and Gaming." />
+  <title>Alex Baxendale — Principal Solutions Architect</title>
+  <meta name="description" content="Alex Baxendale, Principal Solutions Architect in the Office of the CTO at Flutter Entertainment. Solution and platform architecture, architecture governance and large-scale transformation." />
   <meta property="og:type" content="website" />
-  <meta property="og:title" content="Alex Baxendale — Principal Architect" />
-  <meta property="og:description" content="Principal Solutions Architect specialising in cloud architecture, platform engineering and large-scale technical transformation across Finance, Retail, Aviation and Gaming." />
+  <meta property="og:title" content="Alex Baxendale — Principal Solutions Architect" />
+  <meta property="og:description" content="Principal Solutions Architect in the Office of the CTO at Flutter Entertainment. Solution and platform architecture, architecture governance and large-scale transformation." />
   <meta property="og:url" content="https://www.baxendale.me/" />
   <meta name="twitter:card" content="summary" />
-  <meta name="twitter:title" content="Alex Baxendale — Principal Architect" />
-  <meta name="twitter:description" content="Principal Solutions Architect specialising in cloud architecture, platform engineering and large-scale technical transformation across Finance, Retail, Aviation and Gaming." />
-  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%23060d1a'/%3E%3Ctext x='32' y='43' font-family='monospace' font-weight='600' font-size='26' fill='%234dd9ff' text-anchor='middle'%3EAB%3C/text%3E%3C/svg%3E" />
+  <meta name="twitter:title" content="Alex Baxendale — Principal Solutions Architect" />
+  <meta name="twitter:description" content="Principal Solutions Architect in the Office of the CTO at Flutter Entertainment. Solution and platform architecture, architecture governance and large-scale transformation." />
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%230b1220'/%3E%3Ctext x='32' y='43' font-family='sans-serif' font-weight='700' font-size='28' fill='%235cd6ff' text-anchor='middle'%3EAB%3C/text%3E%3C/svg%3E" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@300&family=Outfit:wght@300;400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400&family=Outfit:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@600&text=Playground&display=swap" rel="stylesheet" />
   <style>
     *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
 
     :root {
-      --navy:      #060d1a;
-      --navy-mid:  #0a1628;
-      --navy-lt:   #0f2040;
-      --panel:     rgba(10, 22, 44, 0.6);
-      --panel-lt:  rgba(15, 32, 64, 0.45);
-      --cyan:      #4dd9ff;
-      --cyan-dim:  #1a8aaa;
-      --cyan-glow: rgba(77, 217, 255, 0.15);
-      --teal:      #00e5c3;
-      --border:    rgba(77, 217, 255, 0.12);
-      --border-md: rgba(77, 217, 255, 0.22);
-      --text:      #e8f4ff;
-      --muted:     rgba(180, 210, 240, 0.6);
-      --mono:      'IBM Plex Mono', monospace;
-      --sans:      'Outfit', sans-serif;
+      color-scheme: dark;
+      --bg:      #0b1220;
+      --panel:   #111a2e;
+      --line:    #1f2b45;
+      --white:   #ffffff;
+      --text:    #e6edf7;
+      --text-2:  #c3cfe0;
+      --muted:   #9fb0c8;
+      --accent:  #5cd6ff;
+      --sans:    'Outfit', system-ui, sans-serif;
+      --mono:    'IBM Plex Mono', ui-monospace, monospace;
+      --toy:     'Fredoka', 'Outfit', sans-serif;
+
+      --c-mediamaker: #ff6fd8;
+      --c-harrowells: #c9d2df;
+      --c-lba:        #b69cff;
+      --c-asda:       #7ddc6f;
+      --c-tsys:       #ff8f6b;
+      --c-morrisons:  #ffd166;
+      --c-flutter:    var(--accent);
     }
 
     html { scroll-behavior: smooth; }
 
-    .skip-link {
-      position: absolute;
-      top: -100%;
-      left: 1rem;
-      z-index: 300;
-      padding: 0.7rem 1.2rem;
-      background: var(--navy-mid);
-      color: var(--cyan);
-      font-family: var(--mono);
-      font-size: 0.75rem;
-      letter-spacing: 0.05em;
-      border: 1px solid var(--cyan);
-      text-decoration: none;
-      transition: top 0.2s;
+    body {
+      background: var(--bg);
+      color: var(--text);
+      font: 400 16px/1.6 var(--sans);
     }
 
+    a { color: inherit; }
+
+    .wrap { max-width: 1200px; margin: 0 auto; padding-inline: clamp(20px, 5vw, 48px); }
+
+    .skip-link {
+      position: absolute; top: -100%; left: 1rem; z-index: 10;
+      padding: 0.7rem 1.2rem;
+      background: var(--panel); color: var(--accent);
+      border: 1px solid var(--accent); border-radius: 8px;
+      text-decoration: none;
+    }
     .skip-link:focus { top: 1rem; }
 
-    body {
-      background: var(--navy);
-      color: var(--text);
-      font-family: var(--sans);
-      font-size: 14px;
-      line-height: 1.7;
-      font-weight: 300;
-      overflow-x: hidden;
-    }
-
-    /* ── ANIMATED BACKGROUND ── */
-    .bg-wrap {
-      position: fixed;
-      inset: 0;
-      z-index: 0;
-      overflow: hidden;
-      pointer-events: none;
-    }
-
-    .bg-grid {
-      position: absolute;
-      inset: 0;
-      background-image:
-        linear-gradient(rgba(77,217,255,0.04) 1px, transparent 1px),
-        linear-gradient(90deg, rgba(77,217,255,0.04) 1px, transparent 1px);
-      background-size: 48px 48px;
-    }
-
-    .bg-orb {
-      position: absolute;
-      border-radius: 50%;
-      filter: blur(80px);
-      opacity: 0.18;
-    }
-
-    .orb1 {
-      width: 600px; height: 600px;
-      background: #0066ff;
-      top: -200px; left: -200px;
-      animation: orbFloat 18s ease-in-out infinite alternate;
-    }
-
-    .orb2 {
-      width: 500px; height: 500px;
-      background: #00c8ff;
-      bottom: -150px; right: -150px;
-      animation: orbFloat 22s ease-in-out infinite alternate-reverse;
-    }
-
-    .orb3 {
-      width: 350px; height: 350px;
-      background: #00e5c3;
-      top: 40%; left: 50%;
-      transform: translate(-50%, -50%);
-      animation: orbFloat 15s ease-in-out infinite alternate;
-      opacity: 0.08;
-    }
-
-    @keyframes orbFloat {
-      from { transform: translate(0, 0) scale(1); }
-      to   { transform: translate(40px, 30px) scale(1.08); }
-    }
-
-    .bg-scan {
-      position: absolute;
-      inset: 0;
-      background: repeating-linear-gradient(
-        0deg,
-        transparent,
-        transparent 2px,
-        rgba(0,0,0,0.03) 2px,
-        rgba(0,0,0,0.03) 4px
-      );
-    }
+    a:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; border-radius: 4px; }
 
     /* ── NAV ── */
-    nav {
-      position: fixed;
-      top: 0; left: 0; right: 0;
-      z-index: 200;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      padding: 1rem 3rem;
-      background: rgba(6,13,26,0.8);
-      backdrop-filter: blur(16px);
-      border-bottom: 1px solid var(--border);
+    .nav {
+      display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between;
+      gap: 12px 24px; padding-block: 20px;
     }
+    .brand { font-weight: 600; font-size: 18px; text-decoration: none; }
+    .nav ul { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 28px; list-style: none; font-size: 15px; }
+    .nav ul a { color: var(--muted); text-decoration: none; transition: color 0.2s; }
+    .nav ul a:hover { color: var(--text); }
 
-    .nav-logo {
-      font-family: var(--mono);
-      font-size: 0.85rem;
-      color: var(--cyan);
-      letter-spacing: 0.05em;
+    .nav ul a.pg, .footer a.pg { font-family: var(--toy); font-weight: 600; letter-spacing: 0.01em; }
+    .nav ul a.pg {
+      display: inline-flex; align-items: center; gap: 7px;
+      padding: 6px 15px 6px 11px; border-radius: 999px;
+      color: var(--accent);
+      border: 1px solid rgba(92, 214, 255, 0.55);
+      border: 1px solid color-mix(in srgb, var(--accent) 55%, transparent);
+      background: rgba(92, 214, 255, 0.1);
+      background: color-mix(in srgb, var(--accent) 10%, transparent);
+      transition: background 0.2s;
     }
-
-    .nav-logo span { color: var(--muted); }
-
-    .nav-links {
-      display: flex;
-      gap: 2.5rem;
-      list-style: none;
-    }
-
-    .nav-links a {
-      font-family: var(--mono);
-      font-size: 0.7rem;
-      letter-spacing: 0.12em;
-      color: var(--muted);
-      text-decoration: none;
-      text-transform: uppercase;
-      transition: color 0.2s;
-    }
-
-    .nav-links a:hover { color: var(--cyan); }
-
-    .nav-status {
-      display: flex;
-      align-items: center;
-      gap: 0.5rem;
-      font-family: var(--mono);
-      font-size: 0.65rem;
-      color: var(--teal);
-      letter-spacing: 0.1em;
-    }
-
-    .nav-dot {
-      width: 6px; height: 6px;
-      border-radius: 50%;
-      background: var(--teal);
-      animation: pulse 2s ease infinite;
-    }
-
-    @keyframes pulse {
-      0%, 100% { opacity: 1; transform: scale(1); }
-      50%       { opacity: 0.4; transform: scale(0.8); }
-    }
-
-    /* ── GLASS CARD MIXIN ── */
-    .glass {
-      background: var(--panel);
-      backdrop-filter: blur(20px);
-      border: 1px solid var(--border);
-    }
+    .nav ul a.pg:hover { color: var(--accent); background: rgba(92, 214, 255, 0.18); }
+    .pg .toy { font-size: 16px; line-height: 1; }
 
     /* ── HERO ── */
     .hero {
-      position: relative;
-      z-index: 1;
-      min-height: 100vh;
-      display: flex;
-      align-items: center;
-      padding: 8rem 3rem 4rem;
+      display: flex; flex-wrap: wrap; align-items: flex-end; gap: 48px;
+      padding-block: 80px 72px;
     }
+    .intro { flex: 999 1 560px; min-width: 0; }
+    .role-line { font-size: 17px; font-weight: 500; color: var(--accent); margin-bottom: 20px; }
+    h1 {
+      font-weight: 700; font-size: clamp(48px, 7vw, 96px);
+      line-height: 1.02; letter-spacing: -0.03em; color: var(--white);
+      margin-bottom: 28px;
+    }
+    .lede { max-width: 36em; font-size: clamp(18px, 2vw, 20px); line-height: 1.55; color: var(--text-2); }
 
-    .hero-inner {
-      width: 100%;
-      display: grid;
-      grid-template-columns: 1fr 420px;
-      gap: 3rem;
-      align-items: center;
+    .contact {
+      flex: 1 1 340px; min-width: 0; max-width: 440px;
+      background: var(--panel); border: 1px solid var(--line); border-radius: 14px;
+      padding: 6px 28px;
     }
-
-    .hero-eyebrow {
-      font-family: var(--mono);
-      font-size: 0.7rem;
-      letter-spacing: 0.2em;
-      color: var(--cyan);
-      text-transform: uppercase;
-      margin-bottom: 1.5rem;
-      animation: fadeUp 0.8s ease both;
+    .contact div {
+      display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline;
+      gap: 2px 16px; padding-block: 14px;
     }
-
-    .hero-eyebrow::before {
-      content: '> ';
-      opacity: 0.5;
-    }
-
-    .hero-name {
-      font-family: var(--sans);
-      font-weight: 800;
-      font-size: clamp(3.5rem, 6.5vw, 7rem);
-      line-height: 0.95;
-      letter-spacing: -0.03em;
-      margin-bottom: 1.5rem;
-      animation: fadeUp 0.8s 0.1s ease both;
-    }
-
-    .hero-name .first { color: var(--text); }
-    .hero-name .last  {
-      color: transparent;
-      -webkit-text-stroke: 1px var(--cyan);
-    }
-
-    .hero-tagline {
-      font-size: 1rem;
-      color: var(--muted);
-      max-width: 520px;
-      line-height: 1.8;
-      margin-bottom: 2.5rem;
-      animation: fadeUp 0.8s 0.2s ease both;
-    }
-
-    .hero-tags {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 0.5rem;
-      margin-bottom: 2.5rem;
-      animation: fadeUp 0.8s 0.3s ease both;
-    }
-
-    .h-tag {
-      font-family: var(--mono);
-      font-size: 0.65rem;
-      letter-spacing: 0.1em;
-      padding: 0.3rem 0.8rem;
-      border: 1px solid var(--border);
-      color: var(--muted);
-      text-transform: uppercase;
-      border-radius: 2px;
-      transition: all 0.2s;
-    }
-
-    .h-tag:hover {
-      border-color: var(--cyan);
-      color: var(--cyan);
-      background: var(--cyan-glow);
-    }
-
-    .hero-cta {
-      display: flex;
-      gap: 1rem;
-      animation: fadeUp 0.8s 0.4s ease both;
-    }
-
-    .btn {
-      font-family: var(--mono);
-      font-size: 0.7rem;
-      letter-spacing: 0.12em;
-      text-transform: uppercase;
-      padding: 0.8rem 1.8rem;
-      text-decoration: none;
-      border: 1px solid;
-      transition: all 0.25s;
-      display: inline-block;
-      position: relative;
-      overflow: hidden;
-    }
-
-    .btn-cyan {
-      background: rgba(77,217,255,0.1);
-      border-color: var(--cyan);
-      color: var(--cyan);
-    }
-
-    .btn-cyan:hover {
-      background: rgba(77,217,255,0.2);
-      box-shadow: 0 0 20px rgba(77,217,255,0.25);
-    }
-
-    .btn-ghost {
-      background: transparent;
-      border-color: var(--border-md);
-      color: var(--muted);
-    }
-
-    .btn-ghost:hover {
-      border-color: var(--cyan);
-      color: var(--cyan);
-    }
-
-    /* ── HERO CARD (right side) ── */
-    .hero-card {
-      border-radius: 12px;
-      padding: 2rem;
-      animation: fadeUp 0.8s 0.2s ease both;
-      position: relative;
-      overflow: hidden;
-    }
-
-    .hero-card::before {
-      content: '';
-      position: absolute;
-      top: 0; left: 0; right: 0;
-      height: 1px;
-      background: linear-gradient(90deg, transparent, var(--cyan), transparent);
-    }
-
-    .card-label {
-      font-family: var(--mono);
-      font-size: 0.6rem;
-      letter-spacing: 0.2em;
-      text-transform: uppercase;
-      color: var(--cyan);
-      margin-bottom: 1.5rem;
-      opacity: 0.7;
-    }
-
-    .card-current {
-      margin-bottom: 1.5rem;
-      padding-bottom: 1.5rem;
-      border-bottom: 1px solid var(--border);
-    }
-
-    .card-current-label {
-      font-family: var(--mono);
-      font-size: 0.6rem;
-      letter-spacing: 0.15em;
-      color: var(--teal);
-      text-transform: uppercase;
-      margin-bottom: 0.4rem;
-    }
-
-    .card-current-val {
-      font-weight: 600;
-      font-size: 1rem;
-      color: var(--text);
-    }
-
-    .card-current-sub {
-      font-size: 0.75rem;
-      color: var(--muted);
-      margin-top: 0.15rem;
-    }
-
-    .card-stats {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 1px;
-      background: var(--border);
-      border: 1px solid var(--border);
-      border-radius: 6px;
-      overflow: hidden;
-      margin-bottom: 1.5rem;
-    }
-
-    .stat {
-      background: rgba(6,13,26,0.7);
-      padding: 1rem;
-    }
-
-    .stat-num {
-      font-family: var(--sans);
-      font-weight: 700;
-      font-size: 1.6rem;
-      color: var(--cyan);
-      line-height: 1;
-      margin-bottom: 0.2rem;
-    }
-
-    .stat-label {
-      font-family: var(--mono);
-      font-size: 0.6rem;
-      letter-spacing: 0.1em;
-      text-transform: uppercase;
-      color: var(--muted);
-    }
-
-    .card-certs {
-      display: flex;
-      flex-direction: column;
-      gap: 0.5rem;
-    }
-
-    .cert-pill {
-      display: flex;
-      align-items: center;
-      gap: 0.6rem;
-      font-family: var(--mono);
-      font-size: 0.65rem;
-      color: var(--muted);
-      letter-spacing: 0.05em;
-    }
-
-    .cert-dot {
-      width: 5px; height: 5px;
-      border-radius: 50%;
-      background: var(--teal);
-      flex-shrink: 0;
-    }
+    .contact div + div { border-top: 1px solid var(--line); }
+    .contact dt { font-size: 14px; color: var(--muted); }
+    .contact dd { font-weight: 500; font-size: 17px; overflow-wrap: anywhere; }
+    .contact dd a { text-decoration: none; }
+    .contact dd a:hover { color: var(--accent); }
 
     /* ── SECTIONS ── */
-    section {
-      position: relative;
-      z-index: 1;
-      padding: 6rem 3rem;
-    }
+    .section { border-top: 1px solid var(--line); }
+    .section > .wrap { padding-block: 80px; }
+    h2 { font-weight: 700; font-size: clamp(32px, 4vw, 40px); line-height: 1.1; letter-spacing: -0.02em; }
+    h3 { font-weight: 600; font-size: 18px; line-height: 1.35; }
 
-    .s-label {
-      font-family: var(--mono);
-      font-size: 0.65rem;
-      letter-spacing: 0.25em;
-      text-transform: uppercase;
-      color: var(--cyan);
-      margin-bottom: 0.6rem;
-      opacity: 0.7;
-    }
+    .split { display: flex; flex-wrap: wrap; gap: 24px 56px; }
+    .split > h2 { flex: 0 0 220px; }
+    .split > .body { flex: 999 1 520px; min-width: 0; }
+    .split + .split { margin-top: 56px; }
 
-    .s-label::before { content: '// '; }
+    .statement { max-width: 30em; font-size: clamp(22px, 2.6vw, 26px); line-height: 1.4; letter-spacing: -0.01em; color: var(--white); margin-bottom: 18px; }
+    .support { max-width: 40em; color: var(--text-2); margin-bottom: 32px; }
 
-    .s-title {
-      font-family: var(--sans);
-      font-weight: 700;
-      font-size: clamp(2rem, 3.5vw, 3.2rem);
-      line-height: 1.1;
-      letter-spacing: -0.02em;
-      margin-bottom: 3.5rem;
-    }
+    .traits { list-style: none; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 220px), 1fr)); gap: 24px 40px; }
+    .traits li { padding-top: 14px; border-top: 1px solid var(--line); }
+    .traits p, .focus p { margin-top: 4px; font-size: 15px; line-height: 1.5; color: var(--muted); }
 
-    .s-title em {
-      font-style: normal;
-      color: var(--cyan);
-    }
+    .focus { list-style: none; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 260px), 1fr)); gap: 12px; }
+    .focus li { background: var(--panel); border: 1px solid var(--line); border-radius: 12px; padding: 20px 22px; }
 
-    /* ── ABOUT ── */
-    #about { border-top: 1px solid var(--border); }
+    /* ── CAREER ── */
+    .chart { --total: 265; margin: 28px 0 16px; }
+    .timeline { display: flex; gap: 2px; height: 40px; }
+    .timeline span { flex: var(--m) 1 0px; background: var(--c, transparent); border-radius: 4px; }
+    .ticks { position: relative; height: 28px; margin-top: 8px; font-family: var(--mono); font-size: 13px; color: var(--muted); }
+    .ticks span { position: absolute; top: 0; left: calc(var(--m) / var(--total) * 100%); transform: translateX(-50%); }
+    .ticks span:last-child { transform: translateX(-100%); }
 
-    .about-grid {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 4rem;
-      align-items: start;
-    }
-
-    .about-pull {
-      font-size: clamp(1.1rem, 2vw, 1.5rem);
-      line-height: 1.7;
-      color: var(--text);
-      font-weight: 300;
-      margin-bottom: 2rem;
-    }
-
-    .about-pull strong {
-      color: var(--cyan);
-      font-weight: 500;
-    }
-
-    .domain-grid {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 1px;
-      background: var(--border);
-      border: 1px solid var(--border);
-      border-radius: 8px;
-      overflow: hidden;
-    }
-
-    .domain-item {
-      background: var(--panel);
-      padding: 1.2rem;
-      backdrop-filter: blur(10px);
-      transition: background 0.2s;
-    }
-
-    .domain-item:hover { background: var(--panel-lt); }
-
-    .domain-icon {
-      font-family: var(--mono);
-      font-size: 1.2rem;
-      margin-bottom: 0.4rem;
-    }
-
-    .domain-name {
-      font-size: 0.8rem;
-      font-weight: 500;
-      margin-bottom: 0.2rem;
-    }
-
-    .domain-sub {
-      font-family: var(--mono);
-      font-size: 0.65rem;
-      color: var(--muted);
-      letter-spacing: 0.05em;
-    }
-
-    .about-body {
-      font-size: 0.875rem;
-      color: var(--muted);
-      line-height: 1.9;
-    }
-
-    .about-body p + p { margin-top: 1rem; }
-
-    .skill-bars { margin-top: 2rem; display: flex; flex-direction: column; gap: 0.8rem; }
-
-    .skill-row {
-      display: flex;
-      flex-direction: column;
-      gap: 0.3rem;
-    }
-
-    .skill-top {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-    }
-
-    .skill-name {
-      font-family: var(--mono);
-      font-size: 0.65rem;
-      letter-spacing: 0.1em;
-      text-transform: uppercase;
-      color: var(--muted);
-    }
-
-    .skill-pct {
-      font-family: var(--mono);
-      font-size: 0.6rem;
-      color: var(--cyan);
-    }
-
-    .skill-track {
-      height: 2px;
-      background: var(--border);
-      border-radius: 2px;
-      overflow: hidden;
-    }
-
-    .skill-fill {
-      height: 100%;
-      background: linear-gradient(90deg, var(--cyan-dim), var(--cyan));
-      border-radius: 2px;
-      transform-origin: left;
-      transform: scaleX(0);
-      transition: transform 1.2s cubic-bezier(0.16, 1, 0.3, 1);
-    }
-
-    .skill-fill.animate { transform: scaleX(1); }
-
-    /* ── EXPERIENCE ── */
-    #experience { border-top: 1px solid var(--border); }
-
-    .tl { display: flex; flex-direction: column; }
-
-    .tl-item {
-      display: grid;
-      grid-template-columns: 220px 1fr;
-      gap: 2.5rem;
-      padding: 2.5rem 0;
-      border-top: 1px solid var(--border);
-      opacity: 0;
-      transform: translateY(16px);
-      transition: opacity 0.6s ease, transform 0.6s ease;
-    }
-
-    .tl-item.visible { opacity: 1; transform: translateY(0); }
-
-    .tl-item:last-child { border-bottom: 1px solid var(--border); }
-
-    .tl-meta {}
-
-    .tl-period {
-      font-family: var(--mono);
-      font-size: 0.7rem;
-      color: var(--cyan);
-      letter-spacing: 0.05em;
-      margin-bottom: 0.4rem;
-    }
-
-    .tl-co {
-      font-family: var(--mono);
-      font-size: 0.65rem;
-      color: var(--muted);
-      letter-spacing: 0.04em;
-      line-height: 1.6;
-    }
-
-    .tl-content {}
-
-    .tl-role {
-      font-weight: 700;
-      font-size: 1.1rem;
-      color: var(--text);
-      margin-bottom: 0.5rem;
-      letter-spacing: -0.01em;
-    }
-
-    .tl-desc {
-      font-size: 0.825rem;
-      color: var(--muted);
-      line-height: 1.8;
-      margin-bottom: 1rem;
-    }
-
-    .tl-bullets {
-      list-style: none;
-      display: flex;
-      flex-direction: column;
-      gap: 0.4rem;
-    }
-
-    .tl-bullets li {
-      font-family: var(--mono);
-      font-size: 0.72rem;
-      color: var(--muted);
-      padding-left: 1.2rem;
-      position: relative;
-      line-height: 1.6;
-      letter-spacing: 0.01em;
-    }
-
-    .tl-bullets li::before {
-      content: '→';
-      position: absolute;
-      left: 0;
-      color: var(--cyan);
-      font-size: 0.65rem;
-    }
+    .roles { list-style: none; }
+    .roles li { display: flex; flex-wrap: wrap; gap: 6px 40px; padding-block: 24px; border-top: 1px solid var(--line); }
+    .roles .when { flex: 0 1 220px; min-width: 0; display: flex; gap: 12px; }
+    .roles .dot { flex: none; width: 12px; height: 12px; margin-top: 6px; border-radius: 3px; background: var(--c); }
+    .roles .years { font-family: var(--mono); font-size: 14px; white-space: nowrap; }
+    .roles .sector, .roles .brands { font-size: 14px; color: var(--muted); }
+    .roles .brands { font-size: 15px; margin-top: 2px; }
+    .roles .company { flex: 1 1 260px; min-width: 0; }
+    .roles .company h3 { font-size: 20px; line-height: 1.3; }
+    .roles .what { flex: 999 1 380px; min-width: 0; }
+    .roles .title { font-weight: 500; }
+    .roles .summary { margin-top: 4px; font-size: 15px; color: var(--text-2); }
 
     /* ── CERTIFICATIONS ── */
-    #certifications { border-top: 1px solid var(--border); }
-
-    .certs-grid {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 1px;
-      background: var(--border);
-      border: 1px solid var(--border);
-      border-radius: 10px;
-      overflow: hidden;
-    }
-
-    .cert {
-      background: var(--panel);
-      backdrop-filter: blur(16px);
-      padding: 1.8rem;
-      position: relative;
-      overflow: hidden;
-      transition: background 0.2s;
-    }
-
-    .cert:hover { background: var(--panel-lt); }
-
-    .cert::after {
-      content: '';
-      position: absolute;
-      bottom: 0; left: 0; right: 0;
-      height: 1px;
-      background: linear-gradient(90deg, transparent, var(--cyan-dim), transparent);
-      opacity: 0;
-      transition: opacity 0.2s;
-    }
-
-    .cert:hover::after { opacity: 1; }
-
-    .cert-yr {
-      font-family: var(--mono);
-      font-size: 0.65rem;
-      letter-spacing: 0.15em;
-      color: var(--teal);
-      margin-bottom: 0.6rem;
-      text-transform: uppercase;
-    }
-
-    .cert-name {
-      font-size: 0.82rem;
-      color: var(--text);
-      line-height: 1.5;
-      font-weight: 400;
-    }
-
-    /* ── CONTACT ── */
-    #contact { border-top: 1px solid var(--border); }
-
-    .contact-layout {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 4rem;
-      align-items: start;
-    }
-
-    .contact-headline {
-      font-family: var(--sans);
-      font-weight: 800;
-      font-size: clamp(2.5rem, 4.5vw, 5rem);
-      line-height: 0.95;
-      letter-spacing: -0.03em;
-    }
-
-    .contact-headline em {
-      font-style: normal;
-      color: var(--cyan);
-    }
-
-    .contact-sub {
-      margin-top: 1.5rem;
-      font-size: 0.85rem;
-      color: var(--muted);
-      line-height: 1.8;
-      font-family: var(--mono);
-    }
-
-    .contact-items { display: flex; flex-direction: column; }
-
-    .ci {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      padding: 1.3rem 1.5rem;
-      border: 1px solid var(--border);
-      margin-bottom: -1px;
-      text-decoration: none;
-      color: inherit;
-      transition: all 0.2s;
-      position: relative;
-      overflow: hidden;
-    }
-
-    .ci:first-child { border-radius: 8px 8px 0 0; }
-    .ci:last-child  { border-radius: 0 0 8px 8px; }
-
-    .ci:hover {
-      background: var(--cyan-glow);
-      border-color: var(--border-md);
-      z-index: 1;
-    }
-
-    .ci-lbl {
-      font-family: var(--mono);
-      font-size: 0.6rem;
-      letter-spacing: 0.15em;
-      text-transform: uppercase;
-      color: var(--cyan);
-      display: block;
-      margin-bottom: 0.2rem;
-      opacity: 0.7;
-    }
-
-    .ci-val {
-      font-size: 0.9rem;
-      font-weight: 500;
-      color: var(--text);
-    }
-
-    .ci-arr {
-      font-family: var(--mono);
-      color: var(--cyan);
-      font-size: 1rem;
-      opacity: 0.5;
-      transition: all 0.2s;
-    }
-
-    .ci:hover .ci-arr { opacity: 1; transform: translateX(4px); }
+    .cert-groups { margin-top: 32px; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 340px), 1fr)); gap: 16px; }
+    .cert-group { border: 1px solid var(--line); border-radius: 14px; padding: 22px 26px 10px; }
+    .cert-group.recent { background: var(--panel); }
+    .cert-group h3 { margin-bottom: 6px; }
+    .cert-group ul { list-style: none; }
+    .cert-group li { display: flex; gap: 18px; padding-block: 12px; border-top: 1px solid var(--line); }
+    .cert-group .yr { flex: none; width: 40px; font-family: var(--mono); font-size: 14px; line-height: 1.7; color: var(--muted); }
+    .cert-group.recent .yr { color: var(--accent); }
+    .cert-group.earlier li > span:last-child { color: var(--text-2); }
 
     /* ── FOOTER ── */
-    footer {
-      position: relative;
-      z-index: 1;
-      padding: 1.5rem 3rem;
-      border-top: 1px solid var(--border);
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-    }
-
-    footer p {
-      font-family: var(--mono);
-      font-size: 0.65rem;
-      color: var(--muted);
-      letter-spacing: 0.08em;
-    }
-
-    footer p span { color: var(--cyan); }
-
-    /* ── ANIMATIONS ── */
-    @keyframes fadeUp {
-      from { opacity: 0; transform: translateY(20px); }
-      to   { opacity: 1; transform: translateY(0); }
-    }
-
-    /* ── RESPONSIVE ── */
-    @media (max-width: 900px) {
-      nav { padding: 1rem 1.5rem; }
-      .nav-links, .nav-status { display: none; }
-      .hero { padding: 7rem 1.5rem 3rem; }
-      .hero-inner { grid-template-columns: 1fr; }
-      section { padding: 4rem 1.5rem; }
-      .about-grid, .contact-layout { grid-template-columns: 1fr; gap: 2.5rem; }
-      .tl-item { grid-template-columns: 1fr; gap: 0.5rem; }
-      .certs-grid { grid-template-columns: 1fr 1fr; }
-      footer { flex-direction: column; gap: 0.5rem; text-align: center; }
-    }
-
-    @media (max-width: 500px) {
-      .certs-grid { grid-template-columns: 1fr; }
-      .domain-grid { grid-template-columns: 1fr; }
-      .card-stats { grid-template-columns: 1fr 1fr; }
-    }
+    .footer { border-top: 1px solid var(--line); }
+    .footer .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px 24px; padding-block: 24px; font-size: 14px; color: var(--muted); }
+    .footer a { text-decoration: none; }
+    .footer a:hover { color: var(--text); }
 
     @media (prefers-reduced-motion: reduce) {
       html { scroll-behavior: auto; }
-      *, *::before, *::after {
-        animation-duration: 0.01ms !important;
-        animation-iteration-count: 1 !important;
-        transition-duration: 0.01ms !important;
-      }
-      .tl-item { transform: none; }
+      *, *::before, *::after { transition-duration: 0.01ms !important; }
     }
   </style>
 </head>
 <body>
 
-  <a href="#about" class="skip-link">Skip to content</a>
+  <a href="#main" class="skip-link">Skip to content</a>
 
-  <!-- BACKGROUND -->
-  <div class="bg-wrap">
-    <div class="bg-grid"></div>
-    <div class="bg-orb orb1"></div>
-    <div class="bg-orb orb2"></div>
-    <div class="bg-orb orb3"></div>
-    <div class="bg-scan"></div>
-  </div>
-
-  <!-- NAV -->
-  <nav>
-    <div class="nav-logo">alex<span>@</span>baxendale.me</div>
-    <ul class="nav-links">
-      <li><a href="#about">About</a></li>
-      <li><a href="#experience">Experience</a></li>
-      <li><a href="#certifications">Certifications</a></li>
-      <li><a href="#contact">Contact</a></li>
-    </ul>
-    <div class="nav-status">
-      <div class="nav-dot"></div>
-      Available
+  <header>
+    <div class="wrap nav">
+      <a class="brand" href="/">Alex Baxendale</a>
+      <nav aria-label="Main">
+        <ul>
+          <li><a href="#approach">Approach</a></li>
+          <li><a href="#career">Career</a></li>
+          <li><a href="#certifications">Certifications</a></li>
+          <li><a class="pg" href="/playground/"><span class="toy" aria-hidden="true">🧩</span>Playground</a></li>
+        </ul>
+      </nav>
     </div>
-  </nav>
+  </header>
 
-  <!-- HERO -->
-  <div class="hero">
-    <div class="hero-inner">
-      <div>
-        <p class="hero-eyebrow">Principal Solutions Architect</p>
-        <h1 class="hero-name">
-          <span class="first">Alex</span><br>
-          <span class="last">Baxendale</span>
-        </h1>
-        <p class="hero-tagline">
-          Designing and delivering complex, high-scale technical solutions across Finance, Retail, Aviation, and Gaming. Bridging executive vision with technical execution at Flutter Entertainment's Office of the CTO.
-        </p>
-        <div class="hero-tags">
-          <span class="h-tag">AWS</span>
-          <span class="h-tag">Kafka / MSK</span>
-          <span class="h-tag">Terraform</span>
-          <span class="h-tag">Cloud Architecture</span>
-          <span class="h-tag">CCSP</span>
-          <span class="h-tag">ISO 27001</span>
-          <span class="h-tag">Platform Engineering</span>
-          <span class="h-tag">Domain Modelling</span>
-        </div>
-        <div class="hero-cta">
-          <a href="#experience" class="btn btn-cyan">View Experience</a>
-          <a href="#contact" class="btn btn-ghost">Get In Touch</a>
-        </div>
+  <main id="main">
+
+    <section class="wrap hero">
+      <div class="intro">
+        <p class="role-line">Principal Solutions Architect, Office of the CTO at Flutter Entertainment</p>
+        <h1>Alex Baxendale</h1>
+        <p class="lede">An architect with more than twenty years' experience across finance, retail, aviation and gaming, combining strong solution and platform architecture expertise. I lead the architecture of large-scale transformation programmes, and the governance that keeps them coherent.</p>
       </div>
+      <dl class="contact" aria-label="Contact details">
+        <div><dt>Email</dt><dd><a href="mailto:alex@baxendale.me">alex@baxendale.me</a></dd></div>
+        <div><dt>Phone</dt><dd><a href="tel:+447989873467">07989 873 467</a></dd></div>
+        <div><dt>LinkedIn</dt><dd><a href="https://uk.linkedin.com/in/abaxendale" target="_blank" rel="noopener">linkedin.com/in/abaxendale</a></dd></div>
+        <div><dt>Location</dt><dd>Ilkley, West Yorkshire</dd></div>
+      </dl>
+    </section>
 
-      <!-- RIGHT CARD -->
-      <div class="hero-card glass">
-        <p class="card-label">// profile.json</p>
-
-        <div class="card-current">
-          <p class="card-current-label">▸ current_role</p>
-          <p class="card-current-val">Principal Solutions Architect</p>
-          <p class="card-current-sub">Flutter Entertainment · Office of the CTO</p>
-        </div>
-
-        <div class="card-stats">
-          <div class="stat">
-            <p class="stat-num">20+</p>
-            <p class="stat-label">Yrs Experience</p>
-          </div>
-          <div class="stat">
-            <p class="stat-num">4</p>
-            <p class="stat-label">Industry Sectors</p>
-          </div>
-          <div class="stat">
-            <p class="stat-num">9</p>
-            <p class="stat-label">Certifications</p>
-          </div>
-          <div class="stat">
-            <p class="stat-num">M+</p>
-            <p class="stat-label">Users Impacted</p>
+    <section id="approach" class="section">
+      <div class="wrap">
+        <div class="split">
+          <h2>Approach</h2>
+          <div class="body">
+            <p class="statement">I make complex technology clear, from the engineering team to the executive committee.</p>
+            <p class="support">Experience across infrastructure, cloud, platform and solution architecture gives me a well-rounded, practical view of how technology is built, run and changed. I keep up with what's new, at work and in my own time.</p>
+            <ul class="traits">
+              <li><h3>Clear communicator</h3><p>As comfortable briefing executives as working through detail with engineers, turning complex trade-offs into clear decisions.</p></li>
+              <li><h3>Proven at scale</h3><p>A strong track record of delivering architecture for large organisations and high-volume platforms.</p></li>
+              <li><h3>Pragmatic</h3><p>Designs that can be built, operated and evolved, chosen over the theoretically perfect.</p></li>
+            </ul>
           </div>
         </div>
-
-        <div class="card-certs">
-          <div class="cert-pill"><span class="cert-dot"></span> CCSP — Certified Cloud Security Professional</div>
-          <div class="cert-pill"><span class="cert-dot"></span> AWS Solutions Architect — Associate</div>
-          <div class="cert-pill"><span class="cert-dot"></span> HashiCorp Terraform Associate</div>
-          <div class="cert-pill"><span class="cert-dot"></span> BCS Enterprise &amp; Solution Architecture</div>
-        </div>
-      </div>
-    </div>
-  </div>
-
-  <!-- ABOUT -->
-  <section id="about">
-    <div>
-      <p class="s-label">About</p>
-      <h2 class="s-title">The pragmatist <em>architect</em></h2>
-      <div class="about-grid">
-        <div>
-          <p class="about-pull">
-            A dedicated strategist who excels at <strong>bridging executive vision</strong> with ground-level engineering execution — at scale, in complex regulated environments.
-          </p>
-          <div class="domain-grid">
-            <div class="domain-item">
-              <div class="domain-icon">⬡</div>
-              <div class="domain-name">Finance</div>
-              <div class="domain-sub">TSYS / Global Payments</div>
-            </div>
-            <div class="domain-item">
-              <div class="domain-icon">⬡</div>
-              <div class="domain-name">Retail</div>
-              <div class="domain-sub">ASDA · Morrisons</div>
-            </div>
-            <div class="domain-item">
-              <div class="domain-icon">⬡</div>
-              <div class="domain-name">Aviation</div>
-              <div class="domain-sub">Leeds Bradford Airport</div>
-            </div>
-            <div class="domain-item">
-              <div class="domain-icon">⬡</div>
-              <div class="domain-name">Gaming</div>
-              <div class="domain-sub">Flutter Entertainment</div>
-            </div>
-          </div>
-        </div>
-        <div class="about-body">
-          <p>A dedicated and strategic Principal Architect with extensive experience designing and delivering complex, high-scale technical solutions across Finance, Retail, Aviation, and Gaming.</p>
-          <p>Currently providing architectural direction for Flutter UK&amp;I's most significant transformation programmes, specialising in bridging the gap between executive vision and technical execution across a multi-brand ecosystem.</p>
-          <p>A pragmatist at heart — passionate about leveraging modern technology stacks to de-risk large-scale, cost-effective, high-performance architecture while improving platform resilience and agility in heavily regulated environments.</p>
-
-          <div class="skill-bars">
-            <div class="skill-row">
-              <div class="skill-top"><span class="skill-name">AWS / Cloud Platform</span><span class="skill-pct">95%</span></div>
-              <div class="skill-track"><div class="skill-fill" style="--w:0.95"></div></div>
-            </div>
-            <div class="skill-row">
-              <div class="skill-top"><span class="skill-name">Architecture Governance</span><span class="skill-pct">95%</span></div>
-              <div class="skill-track"><div class="skill-fill" style="--w:0.95"></div></div>
-            </div>
-            <div class="skill-row">
-              <div class="skill-top"><span class="skill-name">Security &amp; Compliance</span><span class="skill-pct">90%</span></div>
-              <div class="skill-track"><div class="skill-fill" style="--w:0.90"></div></div>
-            </div>
-            <div class="skill-row">
-              <div class="skill-top"><span class="skill-name">Platform Engineering</span><span class="skill-pct">90%</span></div>
-              <div class="skill-track"><div class="skill-fill" style="--w:0.90"></div></div>
-            </div>
-            <div class="skill-row">
-              <div class="skill-top"><span class="skill-name">Stakeholder Leadership</span><span class="skill-pct">85%</span></div>
-              <div class="skill-track"><div class="skill-fill" style="--w:0.85"></div></div>
-            </div>
+        <div class="split">
+          <h2>Focus</h2>
+          <div class="body">
+            <ul class="focus">
+              <li><h3>Architecture governance</h3><p>Design authority, standards and peer review that keep delivery consistent across teams.</p></li>
+              <li><h3>Solution architecture</h3><p>End-to-end solution design, from business need through to delivered, supportable systems.</p></li>
+              <li><h3>Platform architecture</h3><p>Deep expertise in cloud and infrastructure platforms, from the data centre to AWS.</p></li>
+              <li><h3>Transformation leadership</h3><p>Leading the architecture of large, multi-year transformation programmes.</p></li>
+              <li><h3>Security and compliance</h3><p>Secure-by-design architecture and compliance, backed by the CCSP.</p></li>
+              <li><h3>Developing architects</h3><p>Mentoring and growing architecture capability within teams.</p></li>
+            </ul>
           </div>
         </div>
       </div>
+    </section>
+
+    <section id="career" class="section">
+      <div class="wrap">
+        <h2>Career</h2>
+
+        <!-- Segment --m values are months; --total is the months from Oct 2004 to the end of the bar. -->
+        <div class="chart" aria-hidden="true">
+          <div class="timeline">
+            <span style="--m: 17; --c: var(--c-mediamaker)"></span>
+            <span style="--m: 8"></span>
+            <span style="--m: 22; --c: var(--c-harrowells)"></span>
+            <span style="--m: 74; --c: var(--c-lba)"></span>
+            <span style="--m: 53; --c: var(--c-asda)"></span>
+            <span style="--m: 11; --c: var(--c-tsys)"></span>
+            <span style="--m: 10; --c: var(--c-morrisons)"></span>
+            <span style="--m: 70; --c: var(--c-flutter)"></span>
+          </div>
+          <div class="ticks">
+            <span style="--m: 15">2006</span>
+            <span style="--m: 63">2010</span>
+            <span style="--m: 111">2014</span>
+            <span style="--m: 159">2018</span>
+            <span style="--m: 207">2022</span>
+            <span style="--m: 255">2026</span>
+          </div>
+        </div>
+
+        <ol class="roles">
+          <li style="--c: var(--c-flutter)">
+            <div class="when"><span class="dot"></span><div><p class="years">2021 – present</p><p class="sector">Gaming</p></div></div>
+            <div class="company"><h3>Flutter Entertainment</h3><p class="brands">PokerStars, Sky Bet, Paddy Power, Betfair</p></div>
+            <div class="what"><p class="title">Principal Solutions Architect, Office of the CTO</p><p class="summary">Previously Senior Solutions Architect at PokerStars and Platform Architect at PokerStars Sports. Architecture leadership across a global, multi-brand gaming group.</p></div>
+          </li>
+          <li style="--c: var(--c-morrisons)">
+            <div class="when"><span class="dot"></span><div><p class="years">2020 – 2021</p><p class="sector">Retail</p></div></div>
+            <div class="company"><h3>Morrisons</h3><p class="brands">Contract, then permanent</p></div>
+            <div class="what"><p class="title">Cloud Platform Engineer</p><p class="summary">Joined on contract for a data-centre platform refresh, then became a founding member of the cloud operations team.</p></div>
+          </li>
+          <li style="--c: var(--c-tsys)">
+            <div class="when"><span class="dot"></span><div><p class="years">2019 – 2020</p><p class="sector">Payments</p></div></div>
+            <div class="company"><h3>TSYS / Global Payments</h3><p class="brands">Contract, via Bax Tech Ltd</p></div>
+            <div class="what"><p class="title">Lead Platform Engineer</p><p class="summary">Data-centre platform modernisation for a global payments processor.</p></div>
+          </li>
+          <li style="--c: var(--c-asda)">
+            <div class="when"><span class="dot"></span><div><p class="years">2014 – 2019</p><p class="sector">Retail</p></div></div>
+            <div class="company"><h3>ASDA</h3><p class="brands">ASDA Stores Ltd, Leeds</p></div>
+            <div class="what"><p class="title">Technical Expert, Infrastructure</p><p class="summary">Infrastructure delivery and operations, and the business's cloud subject-matter expert for Azure.</p></div>
+          </li>
+          <li style="--c: var(--c-lba)">
+            <div class="when"><span class="dot"></span><div><p class="years">2008 – 2014</p><p class="sector">Aviation</p></div></div>
+            <div class="company"><h3>Leeds Bradford Airport</h3><p class="brands">Leeds Bradford International Airport</p></div>
+            <div class="what"><p class="title">Senior IT Systems Analyst, Technical Lead</p><p class="summary">Technical lead for the airport's 24/7 systems and network infrastructure.</p></div>
+          </li>
+          <li style="--c: var(--c-harrowells)">
+            <div class="when"><span class="dot"></span><div><p class="years">2006 – 2008</p><p class="sector">Legal</p></div></div>
+            <div class="company"><h3>Harrowells Solicitors</h3><p class="brands">Harrowells LLP, York</p></div>
+            <div class="what"><p class="title">IT Systems Technician</p><p class="summary">IT support for over 160 users across four offices, and delivery of new IT systems and infrastructure.</p></div>
+          </li>
+          <li style="--c: var(--c-mediamaker)">
+            <div class="when"><span class="dot"></span><div><p class="years">2004 – 2006</p><p class="sector">Web design</p></div></div>
+            <div class="company"><h3>MEDIAmaker</h3><p class="brands">MEDIAmaker Ltd, Nottingham</p></div>
+            <div class="what"><p class="title">Systems Administrator</p><p class="summary">Sole IT support and hosting administrator for a web design company, running the client hosting environment.</p></div>
+          </li>
+        </ol>
+      </div>
+    </section>
+
+    <section id="certifications" class="section">
+      <div class="wrap">
+        <h2>Certifications</h2>
+        <div class="cert-groups">
+          <div class="cert-group recent">
+            <h3>Recent</h3>
+            <ul>
+              <li><span class="yr">2022</span><span>(ISC)² CCSP, Certified Cloud Security Professional</span></li>
+              <li><span class="yr">2021</span><span>BCS Practitioner Certificate in Enterprise and Solution Architecture</span></li>
+              <li><span class="yr">2020</span><span>AWS Certified Solutions Architect, Associate</span></li>
+              <li><span class="yr">2020</span><span>HashiCorp Certified Terraform Associate</span></li>
+              <li><span class="yr">2018</span><span>Microsoft Azure Infrastructure Solutions</span></li>
+            </ul>
+          </div>
+          <div class="cert-group earlier">
+            <h3>Earlier in my career</h3>
+            <ul>
+              <li><span class="yr">2016</span><span>VMware Certified Professional, VCP5</span></li>
+              <li><span class="yr">2010</span><span>Microsoft MCSE</span></li>
+              <li><span class="yr">2009</span><span>Microsoft MCSA</span></li>
+              <li><span class="yr">2009</span><span>Cisco CCNA</span></li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="footer">
+    <div class="wrap">
+      <span>© 2026 Alex Baxendale</span>
+      <a class="pg" href="/playground/"><span aria-hidden="true">🧩 </span>Playground</a>
     </div>
-  </section>
-
-  <!-- EXPERIENCE -->
-  <section id="experience">
-    <p class="s-label">Career</p>
-    <h2 class="s-title">Two decades of <em>delivery</em></h2>
-
-    <div class="tl">
-
-      <div class="tl-item">
-        <div class="tl-meta">
-          <p class="tl-period">Apr 2025 → Present</p>
-          <p class="tl-co">Flutter Entertainment Ltd<br>Office of the CTO · Leeds</p>
-        </div>
-        <div class="tl-content">
-          <h3 class="tl-role">Principal Solutions Architect</h3>
-          <p class="tl-desc">Shaping the technical roadmap for Flutter UKI's largest transformation projects, acting as Lead Architect for a business-critical re-platforming programme migrating core Account, iGaming and Sportsbook pillars to a modernised platform.</p>
-          <ul class="tl-bullets">
-            <li>Acting Lead Architect for re-platforming across Account, iGaming and Sportsbook pillars</li>
-            <li>Orchestrating full architectural lifecycle — discovery, domain modelling, design and phased migration — for millions of active customers</li>
-            <li>Driving technical governance, peer review, and mentorship across cross-functional architect team</li>
-            <li>Primary technical bridge between Office of the CTO and regional engineering leads</li>
-          </ul>
-        </div>
-      </div>
-
-      <div class="tl-item">
-        <div class="tl-meta">
-          <p class="tl-period">Dec 2023 → Apr 2025</p>
-          <p class="tl-co">PokerStars<br>Flutter Entertainment · Leeds</p>
-        </div>
-        <div class="tl-content">
-          <h3 class="tl-role">Senior Solutions Architect</h3>
-          <p class="tl-desc">Selected to join a newly formed Focus Tribe to deliver the highest-priority product for the Poker business, with direct responsibility for Data Streams, AWS Core Infrastructure, and Partner Connectivity.</p>
-          <ul class="tl-bullets">
-            <li>Defined event streaming architecture using Kafka (AWS MSK) and Apicurio Schema Registry with Protobuf schemas</li>
-            <li>Defined cross-programme AWS deployment and operational integration patterns</li>
-            <li>Produced secure partner connectivity patterns for CloudWAN and on-premises integrations</li>
-          </ul>
-        </div>
-      </div>
-
-      <div class="tl-item">
-        <div class="tl-meta">
-          <p class="tl-period">Apr 2023 → Dec 2023</p>
-          <p class="tl-co">PokerStars Sports<br>Flutter Entertainment · Leeds</p>
-        </div>
-        <div class="tl-content">
-          <h3 class="tl-role">Senior Platform Architect</h3>
-          <p class="tl-desc">Promoted within the Sports Tribe with broader scope across multiple Architecture governance boards within Flutter International.</p>
-          <ul class="tl-bullets">
-            <li>Led AWS account migration into new AWS Organisation including SSO, SOC, and network considerations</li>
-            <li>Designed tactical Sportsbook regulator integration across Datacentre and AWS boundaries</li>
-            <li>ISO 27001 audit across all environments, identifying gaps and proposing risk-based solutions</li>
-          </ul>
-        </div>
-      </div>
-
-      <div class="tl-item">
-        <div class="tl-meta">
-          <p class="tl-period">Jan 2021 → Apr 2023</p>
-          <p class="tl-co">PokerStars Sports<br>Flutter Entertainment · Leeds</p>
-        </div>
-        <div class="tl-content">
-          <h3 class="tl-role">Platform Architect</h3>
-          <p class="tl-desc">Responsible for cloud platform capability design on the next-generation PokerStars Sports platform, collaborating across Flutter brands including SkyBet, Betfair, PaddyPower, and Fanduel.</p>
-          <ul class="tl-bullets">
-            <li>Designed overall AWS network connectivity using Transit Gateway, VPC, and subnet patterns</li>
-            <li>Implemented AWS Firewall Manager, Inspector, and Tenable for security compliance</li>
-            <li>Led implementation of 2x AWS Outpost Racks within Flutter's private data centres via Direct Connect</li>
-            <li>Led first customer migrations onto the new sportsbook platform across ~100 engineers</li>
-          </ul>
-        </div>
-      </div>
-
-      <div class="tl-item">
-        <div class="tl-meta">
-          <p class="tl-period">Jul 2020 → Jan 2021</p>
-          <p class="tl-co">Morrisons Supermarkets plc<br>Bradford</p>
-        </div>
-        <div class="tl-content">
-          <h3 class="tl-role">Cloud Platform Engineer</h3>
-          <p class="tl-desc">Founding member of the Cloud Operations team, responsible for all public cloud environments at platform level across AWS.</p>
-          <ul class="tl-bullets">
-            <li>Implemented cloud governance guardrails using AWS Config and Organizations SCP policies</li>
-            <li>Deployed platform-level services via Infrastructure as Code with Terraform</li>
-          </ul>
-        </div>
-      </div>
-
-      <div class="tl-item">
-        <div class="tl-meta">
-          <p class="tl-period">Mar 2020 → Jul 2020</p>
-          <p class="tl-co">Bax Tech Ltd (Contract)<br>@ Morrisons, Bradford</p>
-        </div>
-        <div class="tl-content">
-          <h3 class="tl-role">VMware HCI Specialist</h3>
-          <p class="tl-desc">Led the technical implementation of a large-scale Data Centre platform refresh based on VMware Cloud Foundation, including DellEMC VxRail, NSX-T, HCX, vROPs and vSAN.</p>
-          <ul class="tl-bullets">
-            <li>Led commissioning of full SDDC stack including Stretched vSAN on DellEMC VxRail</li>
-            <li>Defined multi-phase migration strategy covering discovery, placement, wave planning and testing</li>
-            <li>Deployed Gemalto KMS cluster with Thales for vSAN encryption</li>
-          </ul>
-        </div>
-      </div>
-
-      <div class="tl-item">
-        <div class="tl-meta">
-          <p class="tl-period">Apr 2019 → Mar 2020</p>
-          <p class="tl-co">Bax Tech Ltd (Contract)<br>@ TSYS / Global Payments, Knaresborough</p>
-        </div>
-        <div class="tl-content">
-          <h3 class="tl-role">Lead Platform Engineer</h3>
-          <ul class="tl-bullets">
-            <li>Rapid design and build of vSphere ESXi 6.7 clusters on Cisco UCS hardware</li>
-            <li>Windows Server refresh migrating services from unsupported operating systems</li>
-            <li>SAN storage migration including Cisco UCS blade infrastructure and LUN zone configuration</li>
-          </ul>
-        </div>
-      </div>
-
-      <div class="tl-item">
-        <div class="tl-meta">
-          <p class="tl-period">Sep 2016 → Apr 2019</p>
-          <p class="tl-co">ASDA Stores Ltd<br>Leeds</p>
-        </div>
-        <div class="tl-content">
-          <h3 class="tl-role">Technical Expert — Infrastructure Delivery</h3>
-          <p class="tl-desc">Sole Cloud SME and senior member of Core Infrastructure delivery team, with multiple visits to Walmart Cloud teams in the USA.</p>
-          <ul class="tl-bullets">
-            <li>Sole Cloud SME — responsible for Azure capacity forecasting and all ASDA cloud deployments</li>
-            <li>Designed and built greenfield data centre capabilities across two co-lo environments</li>
-            <li>Key contributor to data centre migration programme alongside IBM</li>
-            <li>Deployed Azure IaaS/PaaS stack including WebApps, WAF, VM Scale Sets, and PaaS databases</li>
-          </ul>
-        </div>
-      </div>
-
-      <div class="tl-item">
-        <div class="tl-meta">
-          <p class="tl-period">Nov 2014 → Sep 2016</p>
-          <p class="tl-co">ASDA Stores Ltd<br>Leeds</p>
-        </div>
-        <div class="tl-content">
-          <h3 class="tl-role">Technical Expert — Infrastructure Operations</h3>
-          <ul class="tl-bullets">
-            <li>Lead engineer for server and storage operational support across data centres, distribution centres, and stores</li>
-            <li>Implemented PRTG, vROps, and PowerShell monitoring for proactive environment management</li>
-            <li>Deputised for Operations Technical Team Manager, reporting to Senior Director level</li>
-          </ul>
-        </div>
-      </div>
-
-      <div class="tl-item">
-        <div class="tl-meta">
-          <p class="tl-period">Sep 2008 → Nov 2014</p>
-          <p class="tl-co">Leeds Bradford International Airport<br>Leeds</p>
-        </div>
-        <div class="tl-content">
-          <h3 class="tl-role">Senior IT Systems Analyst (Technical Lead)</h3>
-          <p class="tl-desc">Technical lead for all IT support escalations and project deliverables across critical airport systems requiring 24/7 support cover.</p>
-          <ul class="tl-bullets">
-            <li>Owned and developed the entire airport network infrastructure (Nortel/Avaya, Fortigate, Meru WiFi)</li>
-            <li>Led VMware vSphere and NetApp FAS storage environment refresh with DR via VMware SRM</li>
-            <li>Delivered AODB system refresh on Lockheed Martin platform — critical to all airport operations</li>
-            <li>Enforced PCI DSS compliance standards across the estate</li>
-          </ul>
-        </div>
-      </div>
-
-    </div>
-  </section>
-
-  <!-- CERTIFICATIONS -->
-  <section id="certifications">
-    <p class="s-label">Qualifications</p>
-    <h2 class="s-title">Certifications &amp; <em>credentials</em></h2>
-    <div class="certs-grid">
-      <div class="cert">
-        <p class="cert-yr">2022</p>
-        <p class="cert-name">(ISC²) CCSP — Certified Cloud Security Professional</p>
-      </div>
-      <div class="cert">
-        <p class="cert-yr">2021</p>
-        <p class="cert-name">BCS Practitioner Certificate in Enterprise &amp; Solution Architecture</p>
-      </div>
-      <div class="cert">
-        <p class="cert-yr">2020</p>
-        <p class="cert-name">AWS Certified Solutions Architect — Associate (SAA-C02)</p>
-      </div>
-      <div class="cert">
-        <p class="cert-yr">2020</p>
-        <p class="cert-name">HashiCorp Certified Terraform Associate</p>
-      </div>
-      <div class="cert">
-        <p class="cert-yr">2018</p>
-        <p class="cert-name">Microsoft Azure Infrastructure Solutions</p>
-      </div>
-      <div class="cert">
-        <p class="cert-yr">2016</p>
-        <p class="cert-name">VMware VCP 5</p>
-      </div>
-      <div class="cert">
-        <p class="cert-yr">2010</p>
-        <p class="cert-name">Microsoft MCSE</p>
-      </div>
-      <div class="cert">
-        <p class="cert-yr">2009</p>
-        <p class="cert-name">Microsoft MCSA</p>
-      </div>
-      <div class="cert">
-        <p class="cert-yr">2009</p>
-        <p class="cert-name">Cisco CCNA</p>
-      </div>
-    </div>
-  </section>
-
-  <!-- CONTACT -->
-  <section id="contact">
-    <p class="s-label">Contact</p>
-    <h2 class="s-title">Let's <em>connect</em></h2>
-    <div class="contact-layout">
-      <div>
-        <h2 class="contact-headline">Open to<br><em>interesting</em><br>conversations.</h2>
-        <p class="contact-sub">// Available for advisory, consultancy,<br>// or senior architecture roles.<br>// Based in Ilkley, West Yorkshire.</p>
-      </div>
-      <div class="contact-items">
-        <a href="mailto:alex@baxendale.me" class="ci glass">
-          <div><span class="ci-lbl">▸ email</span><span class="ci-val">alex@baxendale.me</span></div>
-          <span class="ci-arr">→</span>
-        </a>
-        <a href="tel:07989873467" class="ci glass">
-          <div><span class="ci-lbl">▸ phone</span><span class="ci-val">07989 873 467</span></div>
-          <span class="ci-arr">→</span>
-        </a>
-        <a href="https://uk.linkedin.com/in/abaxendale" target="_blank" class="ci glass">
-          <div><span class="ci-lbl">▸ linkedin</span><span class="ci-val">linkedin.com/in/abaxendale</span></div>
-          <span class="ci-arr">→</span>
-        </a>
-        <div class="ci glass" style="cursor:default">
-          <div><span class="ci-lbl">▸ location</span><span class="ci-val">Ilkley, West Yorkshire, UK</span></div>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- FOOTER -->
-  <footer>
-    <p>© 2026 <span>Alex Baxendale</span></p>
-    <p>Principal Solutions Architect · Flutter Entertainment</p>
-    <p>baxendale<span>.me</span></p>
   </footer>
 
-  <script>
-    // Timeline scroll reveal
-    const items = document.querySelectorAll('.tl-item');
-    const obs = new IntersectionObserver((entries) => {
-      entries.forEach((e, i) => {
-        if (e.isIntersecting) {
-          setTimeout(() => e.target.classList.add('visible'), i * 70);
-          obs.unobserve(e.target);
-        }
-      });
-    }, { threshold: 0.08 });
-    items.forEach(el => obs.observe(el));
-
-    // Skill bar animation
-    const bars = document.querySelectorAll('.skill-fill');
-    const barObs = new IntersectionObserver((entries) => {
-      entries.forEach(e => {
-        if (e.isIntersecting) {
-          e.target.classList.add('animate');
-          e.target.style.width = (parseFloat(e.target.style.getPropertyValue('--w')) * 100) + '%';
-          barObs.unobserve(e.target);
-        }
-      });
-    }, { threshold: 0.5 });
-    bars.forEach(b => {
-      b.style.width = '0%';
-      barObs.observe(b);
-    });
-
-    // Nav active state
-    const sections = document.querySelectorAll('section[id]');
-    const links = document.querySelectorAll('.nav-links a');
-    window.addEventListener('scroll', () => {
-      let cur = '';
-      sections.forEach(s => { if (window.scrollY >= s.offsetTop - 100) cur = s.id; });
-      links.forEach(a => {
-        a.style.color = a.getAttribute('href') === '#' + cur ? 'var(--cyan)' : '';
-      });
-    });
-  </script>
 </body>
 </html>

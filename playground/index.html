@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Playground — Alex Baxendale</title>
+  <meta name="description" content="Personal projects and experiments by Alex Baxendale." />
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%230b1220'/%3E%3Ctext x='32' y='43' font-family='sans-serif' font-weight='700' font-size='28' fill='%235cd6ff' text-anchor='middle'%3EAB%3C/text%3E%3C/svg%3E" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@600&text=Playground&display=swap" rel="stylesheet" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      color-scheme: dark;
+      --bg:      #0b1220;
+      --panel:   #111a2e;
+      --panel-2: #16213a;
+      --line:    #1f2b45;
+      --white:   #ffffff;
+      --text:    #e6edf7;
+      --text-2:  #c3cfe0;
+      --muted:   #9fb0c8;
+      --accent:  #5cd6ff;
+      --live:    #7ddc6f;
+      --sans:    'Outfit', system-ui, sans-serif;
+      --toy:     'Fredoka', 'Outfit', sans-serif;
+    }
+
+    body {
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      background: var(--bg);
+      color: var(--text);
+      font: 400 16px/1.6 var(--sans);
+    }
+
+    a { color: inherit; }
+    a:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; border-radius: 4px; }
+
+    .wrap { width: 100%; max-width: 1200px; margin: 0 auto; padding-inline: clamp(20px, 5vw, 48px); }
+
+    .nav {
+      display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between;
+      gap: 12px 24px; padding-block: 20px;
+    }
+    .brand { font-weight: 600; font-size: 18px; text-decoration: none; }
+    .nav ul { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 28px; list-style: none; font-size: 15px; }
+    .nav ul a { color: var(--muted); text-decoration: none; transition: color 0.2s; }
+    .nav ul a:hover { color: var(--text); }
+    .nav ul a.pg {
+      display: inline-flex; align-items: center; gap: 7px;
+      padding: 6px 15px 6px 11px; border-radius: 999px;
+      font-family: var(--toy); font-weight: 600; letter-spacing: 0.01em;
+      color: var(--accent);
+      border: 1px solid rgba(92, 214, 255, 0.55);
+      border: 1px solid color-mix(in srgb, var(--accent) 55%, transparent);
+      background: rgba(92, 214, 255, 0.1);
+      background: color-mix(in srgb, var(--accent) 10%, transparent);
+    }
+    .pg .toy { font-size: 16px; line-height: 1; }
+
+    main { flex: 1; padding-block: 72px 80px; }
+
+    h1 {
+      font-weight: 700; font-size: clamp(44px, 6vw, 72px);
+      line-height: 1.05; letter-spacing: -0.03em; color: var(--white);
+      margin-bottom: 16px;
+    }
+    .intro { max-width: 34em; font-size: clamp(18px, 2vw, 20px); line-height: 1.55; color: var(--text-2); margin-bottom: 48px; }
+
+    .projects {
+      list-style: none;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(100%, 340px), 1fr));
+      gap: 16px;
+      max-width: 960px;
+    }
+    .project {
+      display: flex; flex-direction: column; gap: 10px;
+      height: 100%;
+      padding: 28px;
+      background: var(--panel);
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      text-decoration: none;
+      transition: background 0.2s, border-color 0.2s;
+    }
+    a.project:hover { background: var(--panel-2); border-color: #2c3b5c; }
+
+    .status {
+      align-self: flex-start;
+      font-size: 13px; font-weight: 500;
+      padding: 3px 12px; border-radius: 999px; border: 1px solid;
+    }
+    .status.live { color: var(--live); border-color: rgba(125, 220, 111, 0.45); }
+    .status.soon { color: var(--muted); border-color: var(--line); }
+
+    .project h2 { font-weight: 600; font-size: 24px; line-height: 1.25; letter-spacing: -0.01em; }
+    .project p { flex: 1; font-size: 15px; line-height: 1.55; color: var(--muted); }
+    .project .go { font-weight: 500; color: var(--accent); }
+    .project .go span { display: inline-block; transition: transform 0.2s; }
+    a.project:hover .go span { transform: translateX(4px); }
+    .project.soon { background: transparent; }
+    .project.soon h2 { color: var(--text-2); }
+
+    .footer { border-top: 1px solid var(--line); }
+    .footer .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px 24px; padding-block: 24px; font-size: 14px; color: var(--muted); }
+    .footer a { text-decoration: none; }
+    .footer a:hover { color: var(--text); }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { transition-duration: 0.01ms !important; }
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <div class="wrap nav">
+      <a class="brand" href="/">Alex Baxendale</a>
+      <nav aria-label="Main">
+        <ul>
+          <li><a href="/#approach">Approach</a></li>
+          <li><a href="/#career">Career</a></li>
+          <li><a href="/#certifications">Certifications</a></li>
+          <li><a class="pg" href="/playground/" aria-current="page"><span class="toy" aria-hidden="true">🧩</span>Playground</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <div class="wrap">
+      <h1>Playground</h1>
+      <p class="intro">Personal projects built outside the day job.</p>
+
+      <ul class="projects">
+        <li>
+          <a class="project" href="/games/">
+            <span class="status live">Live</span>
+            <h2>Games</h2>
+            <p>Small browser games. First up: Imposter, a pass-the-phone party word game.</p>
+            <span class="go">Play <span aria-hidden="true">→</span></span>
+          </a>
+        </li>
+        <li>
+          <div class="project soon">
+            <span class="status soon">Coming soon</span>
+            <h2>Gig Finder App</h2>
+            <p>In development.</p>
+          </div>
+        </li>
+      </ul>
+    </div>
+  </main>
+
+  <footer class="footer">
+    <div class="wrap">
+      <span>© 2026 Alex Baxendale</span>
+      <a href="/">baxendale.me</a>
+    </div>
+  </footer>
+
+</body>
+</html>
