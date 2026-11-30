@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Games</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%231f3fd1'/%3E%3Ctext x='32' y='46' font-family='sans-serif' font-weight='700' font-size='40' fill='%23ffd23f' text-anchor='middle'%3E%3F%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@600;700&family=Nunito:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:#1f3fd1;--panel:#ffffff;--ink:#121735;--muted:#5a6285}
+@media(prefers-color-scheme:dark){:root{--bg:#0f1d6b;--panel:#18224f;--ink:#eef1ff;--muted:#aab3dd}}
+*{box-sizing:border-box;margin:0;padding:0}
+body{min-height:100vh;background:var(--bg);color:#fff;font:16px/1.5 Nunito,system-ui,sans-serif;padding:24px 20px 48px}
+main{max-width:420px;margin:0 auto}
+.back{display:inline-block;color:#fff;opacity:.85;font-weight:700;text-decoration:none;padding:4px 0}
+.back:hover{opacity:1;text-decoration:underline}
+h1{font-family:Fredoka,sans-serif;font-size:40px;font-weight:700;letter-spacing:-.01em;text-align:center;margin-top:16px}
+.list{list-style:none;margin-top:32px;display:flex;flex-direction:column;gap:14px}
+.card{display:flex;align-items:center;justify-content:space-between;gap:12px;background:var(--panel);color:var(--ink);text-decoration:none;border-radius:18px;padding:20px 22px;box-shadow:0 6px 0 rgba(0,0,0,.15);transition:transform .15s}
+.card:hover{transform:translateY(-2px)}
+.card:focus-visible{outline:3px solid #ffd23f;outline-offset:3px}
+.ttl{display:block;font-family:Fredoka,sans-serif;font-weight:600;font-size:20px}
+.sub{display:block;font-size:14px;color:var(--muted);margin-top:2px}
+.arr{font-size:22px;color:var(--muted)}
+@media(prefers-reduced-motion:reduce){.card{transition:none}}
+</style>
+</head>
+<body>
+<main>
+  <a class="back" href="/">← baxendale.me</a>
+  <h1>Games</h1>
+  <ul class="list">
+    <li><a class="card" href="imposter/"><span><span class="ttl">Imposter</span><span class="sub">Party word game — find the Imposter</span></span><span class="arr" aria-hidden="true">→</span></a></li>
+  </ul>
+</main>
+</body>
+</html>
