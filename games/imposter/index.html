@@ -146,7 +146,7 @@ const BANK = {
 const CATS = Object.keys(BANK);
 const WORDS = {};
 for (const c of CATS) WORDS[c] = BANK[c].split(';').map(s => { const [w, ...h] = s.split('|'); return { w, h }; });
-const SAMPLE = ['Sam', 'Priya', 'Leo', 'Maya'];
+const SAMPLE = ['Alex', 'Jess', 'Nell', 'Oscar'];
 const TIMES = [[0, 'Off'], [60, '1 min'], [120, '2 min'], [180, '3 min'], [300, '5 min']];
 const KEY = 'imposter.v1';
 const RKEY = 'imposter.round.v1';
