@@ -4,6 +4,12 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Imposter</title>
+<meta name="description" content="A pass-the-phone party word game. Everyone gets the secret word except the Imposter.">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<meta name="apple-mobile-web-app-title" content="Imposter">
+<meta name="theme-color" content="#1f3fd1" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0f1d6b" media="(prefers-color-scheme: dark)">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%231f3fd1'/%3E%3Ctext x='32' y='46' font-family='sans-serif' font-weight='700' font-size='40' fill='%23ffd23f' text-anchor='middle'%3E%3F%3C/text%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -106,6 +112,8 @@ details li{margin:4px 0}
 .wipe{background:transparent;border:0;color:#fff;opacity:.85;font-weight:700;text-decoration:underline;min-height:44px}
 .back{align-self:flex-start;color:#fff;opacity:.85;font-weight:700;text-decoration:none;padding:4px 0}
 .back:hover{opacity:1;text-decoration:underline}
+.install{display:flex;flex-wrap:wrap;justify-content:center;gap:0 24px}
+.tip{margin:0;text-align:center;font-size:14px;opacity:.9}
 [data-focus]:focus{outline:none}
 @media(prefers-reduced-motion:reduce){.inner{transition:none}}
 </style>
@@ -156,7 +164,9 @@ const esc = s => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;'
 const rnd = n => Math.floor(Math.random() * n);
 const maxImp = n => Math.max(1, Math.min(3, Math.floor((n - 1) / 2)));
 
-let state, iv = null, actx = null, armT = null, focusAdd = false, lock = null, lastView = null;
+let state, iv = null, actx = null, armT = null, focusAdd = false, lock = null, lastView = null, installEvt = null;
+const standalone = matchMedia('(display-mode: standalone)').matches || navigator.standalone === true;
+const ios = /iphone|ipad|ipod/i.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
 
 function save() {
   try { localStorage.setItem(KEY, JSON.stringify({ players: state.players, imp: state.imp, cats: state.cats, timer: state.timer, used: state.used, sample: state.sample })); } catch (e) {}
@@ -200,7 +210,7 @@ function setupView() {
   const ok = n >= 3 && state.cats.length;
   const allOn = state.cats.length === CATS.length;
   return `
-  <a class="back" href="../">← All games</a>
+  ${standalone ? '' : '<a class="back" href="../">← All games</a>'}
   <header class="top"><div><h1 data-focus tabindex="-1">Imposter</h1><p>Everyone gets the secret word except the Imposter.</p></div>${fanSvg()}</header>
   <section class="panel">
     <h2>Players</h2>
@@ -236,7 +246,11 @@ function setupView() {
   <div class="dock">
     ${!ok ? `<p class="warn">${n < 3 ? 'Add at least 3 players' : 'Pick at least one category'}</p>` : ''}
     <button class="btn sun wide" data-act="start" ${ok ? '' : 'disabled'}>Deal the cards</button>
-    <button class="wipe" data-act="wipe">${state.wipe ? 'Tap again to clear all players and settings' : 'Reset everything'}</button>
+    <div class="install">
+      ${installEvt ? '<button class="wipe" data-act="install">Install as an app</button>' : ''}
+      <button class="wipe" data-act="wipe">${state.wipe ? 'Tap again to clear all players and settings' : 'Reset everything'}</button>
+    </div>
+    ${ios && !standalone ? '<p class="tip">To install: tap Share, then Add to Home Screen.</p>' : ''}
   </div>`;
 }
 
@@ -401,6 +415,13 @@ const acts = {
   menu() { state.menu = !state.menu; render(); window.scrollTo(0, 0); },
   redeal() { deal(); render(); window.scrollTo(0, 0); },
   tosetup() { acts.setup(); },
+  install() {
+    if (!installEvt) return;
+    const e = installEvt;
+    installEvt = null;
+    e.prompt();
+    render();
+  },
   wipe() {
     if (!state.wipe) { state.wipe = true; render(); clearTimeout(armT); armT = setTimeout(() => { if (state.screen === 'setup') { state.wipe = false; render(); } }, 3000); return; }
     clearTimeout(armT); stopTick();
@@ -430,6 +451,9 @@ document.addEventListener('visibilitychange', () => {
   else if (state.screen !== 'setup') { lock = null; wake(); }
 });
 window.addEventListener('pagehide', save);
+window.addEventListener('beforeinstallprompt', e => { e.preventDefault(); installEvt = e; if (state && state.screen === 'setup') render(); });
+window.addEventListener('appinstalled', () => { installEvt = null; if (state && state.screen === 'setup') render(); });
+if ('serviceWorker' in navigator) window.addEventListener('load', () => { navigator.serviceWorker.register('sw.js').catch(() => {}); });
 
 function start() {
   let round = null;
