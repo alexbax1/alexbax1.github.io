@@ -4,7 +4,7 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 ## What this repo is
 
-A personal site for Alex Baxendale, published via GitHub Pages at the custom domain `www.baxendale.me` (see `CNAME`). The root (`index.html`) is a single-page professional profile (deliberately lighter than a CV). `/playground/` lists personal projects; one of them is `/games/`, a separate section hosting small single-page games. Navigation runs Home → Playground → Games → individual game, and each page's back link points one level up. There is no build system, package manager, framework, or test suite — every page is one self-contained HTML file. The one exception is the Imposter game, which also ships the files that make it an installable progressive web app (see below).
+A personal site for Alex Baxendale, published via GitHub Pages at the custom domain `alex.baxendale.me` (see `CNAME`). The root (`index.html`) is a single-page professional profile (deliberately lighter than a CV). `/playground/` lists personal projects; one of them is `/games/`, a separate section hosting small single-page games. Navigation runs Home → Playground → Games → individual game, and each page's back link points one level up. There is no build system, package manager, framework, or test suite — every page is one self-contained HTML file. The one exception is the Imposter game, which also ships the files that make it an installable progressive web app (see below).
 
 ## Repository structure
 
@@ -21,7 +21,9 @@ A personal site for Alex Baxendale, published via GitHub Pages at the custom dom
 - Each new game under `/games` should get its own subdirectory (`games/<name>/index.html`) following the `imposter` pattern, plus a card added to `games/index.html` and an entry in `sitemap.xml` (use the trailing-slash URL, which is what GitHub Pages serves without a redirect).
 - In the games pages, define colours as plain custom properties with a `prefers-color-scheme: dark` override. Don't use CSS `light-dark()`: iOS Safari before 17.5 doesn't support it, and every colour fails at once.
 - `404.html` — standalone branded 404 page served by GitHub Pages for unmatched paths. Not linked from nav; kept intentionally lightweight (own minimal inline styles in the profile page's palette, no shared assets with `index.html`).
-- `CNAME` — GitHub Pages custom domain config (`www.baxendale.me`). Only touch this if changing the custom domain.
+- `CNAME` — GitHub Pages custom domain config (`alex.baxendale.me`). Only touch this if changing the custom domain.
+  - DNS is on Cloudflare. `alex` is a DNS-only CNAME to `alexbax1.github.io`; keep it unproxied so GitHub can issue and renew its HTTPS certificate. `www.baxendale.me` and the apex `baxendale.me` are proxied and 301-redirect to `https://alex.baxendale.me` (path and query kept) through a Cloudflare redirect rule. GitHub Pages only auto-redirects between apex and `www`, so this redirect can't live in the repo. Email (`alex@baxendale.me`) uses the apex MX records and is unaffected.
+  - Changing the domain resets per-origin browser data. Imposter's saved players and its installed app are tied to the old address, so players need to reinstall from the new one.
 - `robots.txt` / `sitemap.xml` — basic SEO plumbing for the public URLs. Update `sitemap.xml`'s `<loc>` entries only if the domain changes; add a new `<url>` entry if more top-level pages are added.
 - `README.md` — brief project overview and local preview/deploy instructions for humans.
 

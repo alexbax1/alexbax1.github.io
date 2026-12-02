@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://www.baxendale.me/sitemap.xml
+Sitemap: https://alex.baxendale.me/sitemap.xml
